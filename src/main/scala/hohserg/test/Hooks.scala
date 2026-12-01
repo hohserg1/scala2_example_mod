@@ -12,7 +12,7 @@ object Hooks {
   @OnBegin
   def changePotionLabel(stringUtils: StringUtils, ticks: Int): String = {
     val test = 1
-    f"$test" //crash
+    f"$test" //crash when hooklib adding mod with hooks to classpath on early stage
   }
 
 }
