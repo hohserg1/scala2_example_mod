@@ -1,5 +1,6 @@
 package hohserg.test
 
+import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.Mod.EventHandler
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent
@@ -12,7 +13,8 @@ object Main {
   println(f"$test") //doesnt crash
 
   @EventHandler
-  def preInit(f: FMLPreInitializationEvent): Unit = {
+  def preInit(e: FMLPreInitializationEvent): Unit = {
+    MinecraftForge.EVENT_BUS.register(new RegistrationEventHandler(e))
   }
 
 }
