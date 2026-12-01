@@ -1,6 +1,7 @@
 package hohserg.test
 
 import gloomyfolken.hooklib.api._
+import net.minecraft.entity.EntityLiving
 import net.minecraft.util.StringUtils
 import net.minecraftforge.fml.relauncher.{Side, SideOnly}
 
@@ -14,5 +15,9 @@ object Hooks {
     val test = 1
     f"$test" //crash when hooklib adding mod with hooks to classpath on early stage
   }
+
+
+  @FieldLens(createField = true)
+  var redLinked: FieldAccessor[EntityLiving, Boolean] = FieldAccessor.defaultValue(false)
 
 }
